@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalhes do Produto | EvaUnicFashion</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Barra de Acessibilidade -->
+  <div class="accessibility-bar d-flex justify-content-end gap-2">
+    <button type="button" id="btn-theme">Modo Escuro / Claro</button>
+    <button type="button" id="btn-font-plus">A+</button>
+    <button type="button" id="btn-font-minus">A-</button>
+  </div>
+
+  <!-- Cabeçalho -->
+  <header class="sticky-top">
+    <nav class="navbar navbar-expand-lg site-navbar">
+      <div class="container">
+        <a class="navbar-brand logo" href="index.html">EvaUnicFashion</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuProduto">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menuProduto">
+          <ul class="navbar-nav mx-auto gap-lg-3">
+            <li class="nav-item"><a class="nav-link" href="index.html#destaques">Coleções</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#catalogo">Roupas</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#sobre">Descrição</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#contato">Contato</a></li>
+          </ul>
+          <div class="d-flex align-items-center gap-3 mt-3 mt-lg-0">
+            <a class="nav-link" href="login.html">Entrar</a>
+            <a class="nav-link" href="carrinho.html">
+              Sacola <span id="cart-count" class="cart-badge">0</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="py-4">
+    <div class="container">
+      <!-- Trilha de navegação (Breadcrumb Bootstrap) -->
+      <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb small">
+          <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">Início</a></li>
+          <li class="breadcrumb-item"><a href="index.html#catalogo" class="text-decoration-none">Coleções</a></li>
+          <li class="breadcrumb-item active text-muted-custom" id="breadcrumb-title" aria-current="page">Vestido Branco Detalhado</li>
+        </ol>
+      </nav>
+
+      <!-- Área Principal do Produto (2 Colunas Bootstrap) -->
+      <section class="row g-5 align-items-start">
+        <!-- Coluna Esquerda: Galeria -->
+        <div class="col-lg-6">
+          <img id="main-photo" class="gallery-main mb-3" src="vestido-branco.jpg" alt="Foto principal do produto">
+          <div class="gallery-thumbs d-flex gap-2" id="gallery-thumbs">
+            <img src="vestido-branco.jpg" alt="Miniatura 1" class="active">
+            <img src="vestido-branco.jpg" alt="Miniatura 2">
+            <img src="vestido-branco.jpg" alt="Miniatura 3">
+          </div>
+        </div>
+
+        <!-- Coluna Direita: Informações -->
+        <div class="col-lg-6">
+          <h1 id="product-title" class="mb-2">Vestido Branco Detalhado</h1>
+          <p id="product-price" class="fs-4 fw-semibold mb-1">R$ 149,90</p>
+          <p id="product-installments" class="small text-muted-custom mb-4">ou 3x de R$ 49,97 sem juros</p>
+
+          <div class="mb-4">
+            <p class="small text-uppercase fw-semibold mb-2">Tamanho:</p>
+            <div class="d-flex gap-2">
+              <button type="button" class="size-btn">PP</button>
+              <button type="button" class="size-btn">P</button>
+              <button type="button" class="size-btn selected">M</button>
+              <button type="button" class="size-btn">G</button>
+              <button type="button" class="size-btn">GG</button>
+            </div>
+          </div>
+
+          <div class="d-grid gap-2 mb-4">
+            <button type="button" id="btn-add-cart" class="btn-primario">Adicionar à Sacola</button>
+            <button type="button" id="btn-buy-now" class="btn-secundario">Comprar Agora</button>
+          </div>
+
+          <div id="add-feedback" class="alert alert-dark rounded-0 py-2 small d-none" role="alert"></div>
+
+          <!-- Cálculo de Frete -->
+          <div class="surface-box p-3 mt-4">
+            <label for="cep-input" class="form-label small fw-semibold text-uppercase">Calcule o prazo e o frete:</label>
+            <div class="input-group">
+              <input type="text" id="cep-input" class="form-control" placeholder="00000-000" maxlength="9">
+              <button type="button" id="btn-calc-cep" class="btn-primario">Calcular</button>
+            </div>
+            <p id="cep-result" class="small text-muted-custom mt-2 mb-0"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Abas de Informações (Bootstrap Tabs) -->
+      <section class="mt-5">
+        <ul class="nav nav-tabs" id="productTabs" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="desc-tab" data-bs-toggle="tab" data-bs-target="#descricao" type="button" role="tab">Descrição</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="trocas-tab" data-bs-toggle="tab" data-bs-target="#trocas" type="button" role="tab">Trocas e Devoluções</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="aval-tab" data-bs-toggle="tab" data-bs-target="#avaliacoes" type="button" role="tab">Avaliações</button>
+          </li>
+        </ul>
+        <div class="tab-content py-4" id="productTabsContent">
+          <div class="tab-pane fade show active" id="descricao" role="tabpanel">
+            <p id="product-description" class="mb-0">Vestido confeccionado em tecido nobre com caimento impecável e acabamento sofisticado.</p>
+          </div>
+          <div class="tab-pane fade" id="trocas" role="tabpanel">
+            <p class="mb-0">Você tem até 7 dias corridos após o recebimento para solicitar troca ou devolução gratuita.</p>
+          </div>
+          <div class="tab-pane fade" id="avaliacoes" role="tabpanel">
+            <p class="text-muted-custom mb-0">Ainda não há avaliações para esta peça. Seja a primeira a avaliar!</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Produtos Relacionados (Preenchidos dinamicamente) -->
+      <section class="mt-5 pt-4 border-top" style="border-color: var(--cor-borda) !important;">
+        <h2 class="text-center mb-4">Você também vai gostar</h2>
+        <div class="row g-4 justify-content-center" id="related-products"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="py-4 text-center mt-5">
+    <div class="container">
+      <p class="mb-0 small">&copy; 2026 EvaUnicFashion. Todos os direitos reservados. Looks Lindos, Mulheres Únicas.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

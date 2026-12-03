@@ -1,0 +1,337 @@
+:root {
+  --cor-fundo: #FAFAFA;
+  --cor-superficie: #FFFFFF;
+  --cor-texto: #222222;
+  --cor-texto-suave: #666666;
+  --cor-primaria: #111111;
+  --cor-texto-inverso: #FFFFFF;
+  --cor-borda: #E5E5E5;
+
+  --fonte-titulos: 'Playfair Display', serif;
+  --fonte-texto: 'Montserrat', sans-serif;
+}
+
+body.dark-mode {
+  --cor-fundo: #111111;
+  --cor-superficie: #1B1B1B;
+  --cor-texto: #F5F5F5;
+  --cor-texto-suave: #B5B5B5;
+  --cor-primaria: #FFFFFF;
+  --cor-texto-inverso: #111111;
+  --cor-borda: #2E2E2E;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  font-family: var(--fonte-texto);
+  line-height: 1.6;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+h1, h2, h3, h4, .logo {
+  font-family: var(--fonte-titulos);
+  color: var(--cor-texto);
+}
+
+a {
+  color: var(--cor-texto);
+}
+
+/* Barra de Acessibilidade */
+.accessibility-bar {
+  background-color: var(--cor-primaria);
+  color: var(--cor-texto-inverso);
+  padding: 0.4rem 5%;
+  font-size: 0.8rem;
+}
+
+.accessibility-bar button {
+  background: transparent;
+  border: 1px solid var(--cor-texto-inverso);
+  color: var(--cor-texto-inverso);
+  padding: 0.15rem 0.6rem;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.accessibility-bar button:hover {
+  opacity: 0.75;
+}
+
+/* Navbar (Bootstrap customizada em P&B) */
+.site-navbar {
+  background-color: var(--cor-superficie);
+  border-bottom: 1px solid var(--cor-borda);
+  padding: 1rem 0;
+}
+
+.logo {
+  font-size: 1.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-decoration: none;
+  color: var(--cor-texto) !important;
+}
+
+.site-navbar .nav-link {
+  color: var(--cor-texto) !important;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 1.3px;
+  font-weight: 500;
+}
+
+.site-navbar .nav-link:hover {
+  opacity: 0.65;
+}
+
+body.dark-mode .navbar-toggler {
+  border-color: var(--cor-borda);
+}
+
+body.dark-mode .navbar-toggler-icon {
+  filter: invert(1);
+}
+
+.cart-badge {
+  background-color: var(--cor-primaria);
+  color: var(--cor-texto-inverso);
+  font-size: 0.7rem;
+  padding: 2px 7px;
+  border-radius: 999px;
+  margin-left: 4px;
+  font-weight: 600;
+}
+
+/* Botões Monocromáticos */
+.btn-primario {
+  background-color: var(--cor-primaria);
+  color: var(--cor-texto-inverso);
+  border: 1px solid var(--cor-primaria);
+  padding: 0.75rem 1.8rem;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 1.2px;
+  text-decoration: none;
+  display: inline-block;
+  text-align: center;
+  cursor: pointer;
+  border-radius: 0;
+  transition: all 0.25s ease;
+}
+
+.btn-primario:hover {
+  background-color: transparent;
+  color: var(--cor-primaria);
+}
+
+.btn-secundario {
+  background-color: transparent;
+  color: var(--cor-primaria);
+  border: 1px solid var(--cor-primaria);
+  padding: 0.75rem 1.8rem;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 1.2px;
+  text-decoration: none;
+  display: inline-block;
+  text-align: center;
+  cursor: pointer;
+  border-radius: 0;
+  transition: all 0.25s ease;
+}
+
+.btn-secundario:hover {
+  background-color: var(--cor-primaria);
+  color: var(--cor-texto-inverso);
+}
+
+.filter-btn {
+  background-color: transparent;
+  color: var(--cor-texto);
+  border: 1px solid var(--cor-borda);
+  padding: 0.45rem 1.2rem;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  background-color: var(--cor-primaria);
+  color: var(--cor-texto-inverso);
+  border-color: var(--cor-primaria);
+}
+
+/* Carrossel Hero */
+.hero-carousel .carousel-item {
+  height: 480px;
+  background-color: #111111;
+}
+
+.hero-carousel .carousel-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.65;
+}
+
+.hero-carousel .carousel-caption {
+  bottom: 50%;
+  transform: translateY(50%);
+}
+
+.hero-carousel .carousel-caption h1,
+.hero-carousel .carousel-caption h2,
+.hero-carousel .carousel-caption p {
+  color: #FFFFFF;
+}
+
+/* Cards de Produto e Diferenciais */
+.product-card,
+.feature-card,
+.surface-box {
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: 0;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+}
+
+.product-card img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+.product-price {
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--cor-texto);
+}
+
+.text-muted-custom {
+  color: var(--cor-texto-suave) !important;
+}
+
+/* Formulários */
+.form-control,
+.form-select {
+  background-color: var(--cor-superficie);
+  color: var(--cor-texto);
+  border: 1px solid var(--cor-borda);
+  border-radius: 0;
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: var(--cor-superficie);
+  color: var(--cor-texto);
+  border-color: var(--cor-primaria);
+  box-shadow: none;
+}
+
+.form-control::placeholder {
+  color: var(--cor-texto-suave);
+}
+
+/* Página de Produto */
+.gallery-main {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border: 1px solid var(--cor-borda);
+}
+
+.gallery-thumbs img {
+  width: 78px;
+  height: 98px;
+  object-fit: cover;
+  cursor: pointer;
+  opacity: 0.55;
+  border: 2px solid transparent;
+  transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.gallery-thumbs img.active,
+.gallery-thumbs img:hover {
+  opacity: 1;
+  border-color: var(--cor-primaria);
+}
+
+.size-btn {
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--cor-borda);
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.2s ease;
+}
+
+.size-btn.selected,
+.size-btn:hover {
+  background-color: var(--cor-primaria);
+  color: var(--cor-texto-inverso);
+  border-color: var(--cor-primaria);
+}
+
+/* Abas Bootstrap em P&B */
+.nav-tabs {
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.nav-tabs .nav-link {
+  color: var(--cor-texto-suave);
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  text-transform: uppercase;
+  font-size: 0.82rem;
+  letter-spacing: 1px;
+}
+
+.nav-tabs .nav-link.active {
+  background: transparent;
+  color: var(--cor-texto);
+  border-bottom-color: var(--cor-primaria);
+  font-weight: 600;
+}
+
+/* Carrinho */
+.cart-item-img {
+  width: 80px;
+  height: 105px;
+  object-fit: cover;
+  border: 1px solid var(--cor-borda);
+}
+
+.qty-btn {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--cor-borda);
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  cursor: pointer;
+}
+
+/* Rodapé */
+footer {
+  background-color: var(--cor-superficie);
+  border-top: 1px solid var(--cor-borda);
+  color: var(--cor-texto-suave);
+}

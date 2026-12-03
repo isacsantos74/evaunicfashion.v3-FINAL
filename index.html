@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EvaUnicFashion | Looks Lindos para Mulheres Únicas</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+  <!-- CSS Próprio -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Barra de Acessibilidade -->
+  <div class="accessibility-bar d-flex justify-content-end gap-2" role="region" aria-label="Opções de acessibilidade">
+    <button type="button" id="btn-theme">Modo Escuro / Claro</button>
+    <button type="button" id="btn-font-plus" aria-label="Aumentar fonte">A+</button>
+    <button type="button" id="btn-font-minus" aria-label="Reduzir fonte">A-</button>
+  </div>
+
+  <!-- Cabeçalho com Navbar Bootstrap -->
+  <header class="sticky-top">
+    <nav class="navbar navbar-expand-lg site-navbar" aria-label="Menu principal">
+      <div class="container">
+        <a class="navbar-brand logo" href="index.html">EvaUnicFashion</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menuPrincipal">
+          <ul class="navbar-nav mx-auto gap-lg-3">
+            <li class="nav-item"><a class="nav-link" href="#destaques">Coleções</a></li>
+            <li class="nav-item"><a class="nav-link" href="#catalogo">Roupas</a></li>
+            <li class="nav-item"><a class="nav-link" href="#sobre">Descrição</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
+          </ul>
+
+          <div class="d-flex flex-column flex-lg-row align-items-lg-center gap-3 mt-3 mt-lg-0">
+            <form class="d-flex" role="search" onsubmit="return false;">
+              <input class="form-control form-control-sm" type="search" id="search-input" placeholder="Buscar peça..." aria-label="Buscar peça">
+            </form>
+            <a class="nav-link" href="login.html">Entrar</a>
+            <a class="nav-link" href="carrinho.html">
+              Sacola <span id="cart-count" class="cart-badge">0</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Carrossel de Destaques (Bootstrap) -->
+    <section id="destaques" aria-label="Destaques da Loja">
+      <div id="heroCarousel" class="carousel slide hero-carousel" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-label="Slide 1"></button>
+          <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+          <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+        </div>
+
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <img src="img_vestido.jpg" alt="Vestido de Natal assimétrico">
+            <div class="carousel-caption">
+              <p class="text-uppercase small mb-2" style="letter-spacing: 3px;">Nova Coleção</p>
+              <h1 class="display-5 mb-3 text-white">Coleção de Natal</h1>
+              <p class="mb-4">Vestido de Natal — Elegante e marcante para momentos únicos.</p>
+              <a href="produto.html?id=natal" class="btn-primario bg-white text-dark border-white">Ver Peça</a>
+            </div>
+          </div>
+
+          <div class="carousel-item">
+            <img src="vestido-preto.jpg" alt="Vestido Midi Preto Minimalista">
+            <div class="carousel-caption">
+              <p class="text-uppercase small mb-2" style="letter-spacing: 3px;">Linha Essencial P&B</p>
+              <h2 class="display-5 mb-3 text-white">Minimalismo em Preto</h2>
+              <p class="mb-4">Cortes precisos e caimento impecável para qualquer ocasião.</p>
+              <a href="produto.html?id=preto" class="btn-primario bg-white text-dark border-white">Explorar</a>
+            </div>
+          </div>
+
+          <div class="carousel-item">
+            <img src="conjunto-linho.jpg" alt="Conjunto de Linho Off-White">
+            <div class="carousel-caption">
+              <p class="text-uppercase small mb-2" style="letter-spacing: 3px;">Tecidos Nobres</p>
+              <h2 class="display-5 mb-3 text-white">Alfaiataria em Linho</h2>
+              <p class="mb-4">Leveza natural e sofisticação atemporal.</p>
+              <a href="produto.html?id=linho" class="btn-primario bg-white text-dark border-white">Conhecer</a>
+            </div>
+          </div>
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Anterior</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Próximo</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Catálogo de Produtos -->
+    <section id="catalogo" class="py-5">
+      <div class="container">
+        <div class="text-center mb-4">
+          <h2>Peças em Destaque</h2>
+          <p class="text-muted-custom">Curadoria exclusiva com design minimalista e caimento impecável.</p>
+        </div>
+
+        <!-- Filtros por Categoria -->
+        <div class="d-flex flex-wrap justify-content-center gap-2 mb-5" role="group" aria-label="Filtrar por categoria">
+          <button type="button" class="filter-btn active" data-category="todos">Todos</button>
+          <button type="button" class="filter-btn" data-category="vestidos">Vestidos</button>
+          <button type="button" class="filter-btn" data-category="conjuntos">Conjuntos</button>
+          <button type="button" class="filter-btn" data-category="macacoes">Macacões</button>
+        </div>
+
+        <div class="row g-4" id="product-grid">
+          <div class="col-sm-6 col-lg-3 product-item" data-category="vestidos">
+            <article class="card product-card h-100 p-3 text-center">
+              <img src="vestido-branco.jpg" alt="Vestido Branco Detalhado" class="mb-3">
+              <div class="card-body d-flex flex-column p-0">
+                <h3 class="h5">Vestido Branco</h3>
+                <p class="small text-muted-custom flex-grow-1">Vestido longo com corte discreto nos ombros.</p>
+                <p class="product-price my-2">R$ 149,90</p>
+                <a href="produto.html?id=branco" class="btn-primario w-100 mt-2">Ver Detalhes</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-sm-6 col-lg-3 product-item" data-category="vestidos">
+            <article class="card product-card h-100 p-3 text-center">
+              <img src="vestido-preto.jpg" alt="Vestido Midi Preto Minimalista" class="mb-3">
+              <div class="card-body d-flex flex-column p-0">
+                <h3 class="h5">Vestido Midi Preto</h3>
+                <p class="small text-muted-custom flex-grow-1">Decote assimétrico sutil e caimento estruturado em alfaiataria leve.</p>
+                <p class="product-price my-2">R$ 169,90</p>
+                <a href="produto.html?id=preto" class="btn-primario w-100 mt-2">Ver Detalhes</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-sm-6 col-lg-3 product-item" data-category="conjuntos">
+            <article class="card product-card h-100 p-3 text-center">
+              <img src="conjunto-linho.jpg" alt="Conjunto de Linho Off-White" class="mb-3">
+              <div class="card-body d-flex flex-column p-0">
+                <h3 class="h5">Conjunto Linho Off-White</h3>
+                <p class="small text-muted-custom flex-grow-1">Colete estruturado e calça pantalona confeccionados em linho nobre.</p>
+                <p class="product-price my-2">R$ 229,90</p>
+                <a href="produto.html?id=linho" class="btn-primario w-100 mt-2">Ver Detalhes</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-sm-6 col-lg-3 product-item" data-category="macacoes">
+            <article class="card product-card h-100 p-3 text-center">
+              <img src="macacao-alfaiataria.jpg" alt="Macacão Alfaiataria Preto" class="mb-3">
+              <div class="card-body d-flex flex-column p-0">
+                <h3 class="h5">Macacão Alfaiataria Preto</h3>
+                <p class="small text-muted-custom flex-grow-1">Modelagem pantalona com cinto minimalista e elegância imediata.</p>
+                <p class="product-price my-2">R$ 219,90</p>
+                <a href="produto.html?id=macacao" class="btn-primario w-100 mt-2">Ver Detalhes</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-sm-6 col-lg-3 product-item" data-category="conjuntos">
+            <article class="card product-card h-100 p-3 text-center">
+              <img src="blusa-saia-midi.jpg" alt="Conjunto Blusa Algodão e Saia Midi" class="mb-3">
+              <div class="card-body d-flex flex-column p-0">
+                <h3 class="h5">Blusa Algodão & Saia Midi</h3>
+                <p class="small text-muted-custom flex-grow-1">Blusa branca em algodão peruano com saia midi preta de cintura alta.</p>
+                <p class="product-price my-2">R$ 189,90</p>
+                <a href="produto.html?id=saia-midi" class="btn-primario w-100 mt-2">Ver Detalhes</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-sm-6 col-lg-3 product-item" data-category="vestidos">
+            <article class="card product-card h-100 p-3 text-center">
+              <img src="vestido-floral.jpg" alt="Vestido Floral" class="mb-3">
+              <div class="card-body d-flex flex-column p-0">
+                <h3 class="h5">Vestido Floral</h3>
+                <p class="small text-muted-custom flex-grow-1">Vestido com estampa floral que transmite sua energia contagiante.</p>
+                <p class="product-price my-2">R$ 149,90</p>
+                <a href="produto.html?id=floral" class="btn-primario w-100 mt-2">Ver Detalhes</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-sm-6 col-lg-3 product-item" data-category="vestidos">
+            <article class="card product-card h-100 p-3 text-center">
+              <img src="vestido-vinho.jpg" alt="Vestido Vinho com Alça" class="mb-3">
+              <div class="card-body d-flex flex-column p-0">
+                <h3 class="h5">Vestido Vinho de Alça</h3>
+                <p class="small text-muted-custom flex-grow-1">Vestido leve e descontraído para o movimento do dia a dia.</p>
+                <p class="product-price my-2">R$ 149,90</p>
+                <a href="produto.html?id=vinho" class="btn-primario w-100 mt-2">Ver Detalhes</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-sm-6 col-lg-3 product-item" data-category="vestidos">
+            <article class="card product-card h-100 p-3 text-center">
+              <img src="img_vestido.jpg" alt="Vestido de Natal Assimétrico" class="mb-3">
+              <div class="card-body d-flex flex-column p-0">
+                <h3 class="h5">Vestido de Natal</h3>
+                <p class="small text-muted-custom flex-grow-1">Corte assimétrico marcante para celebrações e ocasiões especiais.</p>
+                <p class="product-price my-2">R$ 179,90</p>
+                <a href="produto.html?id=natal" class="btn-primario w-100 mt-2">Ver Detalhes</a>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <p id="no-results" class="text-center text-muted-custom mt-4 d-none">
+          Nenhuma peça encontrada com esse filtro ou termo.
+        </p>
+      </div>
+    </section>
+
+    <!-- Sobre / Diferenciais -->
+    <section id="sobre" class="py-5 border-top border-bottom" style="border-color: var(--cor-borda) !important;">
+      <div class="container">
+        <h2 class="text-center mb-5">Por que escolher a EvaUnicFashion?</h2>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="feature-card p-4 h-100 text-center">
+              <h3 class="h5 mb-3">Tecidos Nobres</h3>
+              <p class="small text-muted-custom mb-0">Oferecemos tecidos de alta qualidade como linho, algodão peruano e fibras selecionadas.</p>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="feature-card p-4 h-100 text-center">
+              <h3 class="h5 mb-3">Caimento Impecável</h3>
+              <p class="small text-muted-custom mb-0">Roupas de caimento leve e adequado ao seu corpo, trazendo elegância e praticidade em um só look.</p>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="feature-card p-4 h-100 text-center">
+              <h3 class="h5 mb-3">Design Sofisticado</h3>
+              <p class="small text-muted-custom mb-0">Peças que trazem minimalismo e elegância independente da tendência do momento.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formulário de Contato -->
+    <section id="contato" class="py-5">
+      <div class="container" style="max-width: 650px;">
+        <div class="text-center mb-4">
+          <h2>Fale Conosco</h2>
+          <p class="text-muted-custom">Dúvidas sobre produtos, pedidos ou trocas? Envie uma mensagem!</p>
+        </div>
+
+        <form id="contact-form" class="surface-box p-4">
+          <div class="mb-3">
+            <label for="nome" class="form-label small text-uppercase">Nome Completo</label>
+            <input type="text" name="nome" id="nome" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label for="email" class="form-label small text-uppercase">E-mail</label>
+            <input type="email" name="email" id="email" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label for="assunto" class="form-label small text-uppercase">Assunto</label>
+            <select name="assunto" id="assunto" class="form-select">
+              <option value="duvida">Dúvida sobre produtos</option>
+              <option value="troca">Trocas e devoluções</option>
+              <option value="outro">Outros assuntos</option>
+            </select>
+          </div>
+          <div class="mb-4">
+            <label for="mensagem" class="form-label small text-uppercase">Mensagem</label>
+            <textarea name="mensagem" id="mensagem" rows="4" class="form-control" required></textarea>
+          </div>
+          <button type="submit" class="btn-primario w-100">Enviar Mensagem</button>
+          <div id="contact-feedback" class="mt-3 small text-center d-none"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="py-4 text-center">
+    <div class="container">
+      <p class="mb-1 small">&copy; 2026 EvaUnicFashion. Todos os direitos reservados.</p>
+      <p class="mb-0 small">Looks Lindos, Mulheres Únicas.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
